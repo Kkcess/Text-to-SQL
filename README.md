@@ -73,7 +73,7 @@ Kodu indirmeden arayüzün nasıl göründüğünü merak ediyorsanız, uygulama
 
 | 🌞 Açık Tema (Light Mode) | 🌙 Koyu Tema (Dark Mode) |
 | :---: | :---: |
-| ![Açık Tema](assets/ui_light_mode.svg) | ![Koyu Tema](assets/ui_dark_mode.svg) |
+| ![Açık Tema](src/frontend/assets/ui_light_mode.svg) | ![Koyu Tema](src/frontend/assets/ui_dark_mode.svg) |
 
 Arayüz, sol taraftaki sohbet geçmişi paneli, 🇹🇷 / EN dil seçimi ve 🌙 Dark Mode geçişi ile birlikte gelir; sağ tarafta ise üretilen SQL sorgusu ve sonuç tablosu gösterilir.
 
@@ -83,7 +83,8 @@ Arayüz, sol taraftaki sohbet geçmişi paneli, 🇹🇷 / EN dil seçimi ve �
 Text-to-SQL/
 ├── src/
 │   ├── frontend/          # Streamlit arayüzü
-│   │   └── app.py
+│   │   ├── app.py
+│   │   └── assets/         # Arayüz görselleri (ekran görüntüleri)
 │   ├── backend/           # LLM ve LangChain mantığı
 │   │   └── llm_manager.py
 │   ├── database/          # Veritabanı işlemleri
@@ -98,9 +99,9 @@ Text-to-SQL/
 ├── scripts/               # Yardımcı scriptler
 ├── .env.example          # Örnek çevresel değişken şablonu
 ├── .env                   # Gizli API anahtarları (gitignore'da)
-├── assets/                # README görselleri (ekran görüntüleri)
-├── requirements.txt       # Proje bağımlılıkları
-└── README.md
+├── DOCUMENTATION.md       # Ek dokümantasyon
+├── README.md              # Proje açıklaması
+└── requirements.txt       # Proje bağımlılıkları
 ```
 
 ## 🚀 API Sunucusu

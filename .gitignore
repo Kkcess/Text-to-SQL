@@ -4,3 +4,7 @@ __pycache__/
 *.db
 
 DOCUMENTATION.md
+
+.idea/
+.vs/
+.vscode/
