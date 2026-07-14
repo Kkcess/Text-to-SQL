@@ -43,15 +43,39 @@ pip install -r requirements.txt
 ```
 
 **4. Çevresel Değişkenleri Ayarlayın**
-Proje dizininde bir `.env` dosyası oluşturun ve gizli API anahtarınızı ekleyin:
-```env
-GEMINI_API_KEY=sizin_api_anahtariniz_buraya
+Depo ile birlikte gelen `.env.example` dosyasını kopyalayarak kendi `.env` dosyanızı oluşturun ve gizli API anahtarınızı girin:
+```bash
+cp .env.example .env
 ```
+Ardından `.env` dosyasını açıp aşağıdaki satıra kendi Google Gemini API anahtarınızı yazın:
+```env
+GEMINI_API_KEY=buraya_kendi_keyinizi_girin
+```
+
+## 🗄️ Veritabanı Kurulumu
+
+Veritabanı dosyaları (`.db`) güvenlik ve boyut nedeniyle `.gitignore` içinde yer aldığı için GitHub'a yüklenmez; yani depoyu indiren kişinin kendi bilgisayarında veritabanını oluşturması gerekir. Projeyi indirdikten sonra aşağıdaki komutu çalıştırarak örnek veritabanını (200+ sipariş içeren `eticaret_analiz.db`) oluşturabilirsiniz:
+
+```bash
+python src/database/seeder.py
+```
+
+Bu komut, `data/eticaret_analiz.db` dosyasını otomatik olarak oluşturur ve örnek kategori, ürün ile sipariş verilerini ekler. (Sohbet geçmişi veritabanı `data/sohbet_gecmisi.db` ilk çalıştırmada otomatik oluşturulur.)
 
 **5. Uygulamayı Başlatın**
 ```bash
 streamlit run src/frontend/app.py
 ```
+
+## 📸 Ekran Görüntüleri
+
+Kodu indirmeden arayüzün nasıl göründüğünü merak ediyorsanız, uygulamanın açık ve koyu tema (light / dark mode) örnek görünümleri aşağıdadır:
+
+| 🌞 Açık Tema (Light Mode) | 🌙 Koyu Tema (Dark Mode) |
+| :---: | :---: |
+| ![Açık Tema](assets/ui_light_mode.svg) | ![Koyu Tema](assets/ui_dark_mode.svg) |
+
+Arayüz, sol taraftaki sohbet geçmişi paneli, 🇹🇷 / EN dil seçimi ve 🌙 Dark Mode geçişi ile birlikte gelir; sağ tarafta ise üretilen SQL sorgusu ve sonuç tablosu gösterilir.
 
 ## 📂 Proje Yapısı
 
@@ -72,7 +96,9 @@ Text-to-SQL/
 │   └── sohbet_gecmisi.db
 ├── tests/                 # Birim testler
 ├── scripts/               # Yardımcı scriptler
-├── .env                   # Gizli API anahtarları
+├── .env.example          # Örnek çevresel değişken şablonu
+├── .env                   # Gizli API anahtarları (gitignore'da)
+├── assets/                # README görselleri (ekran görüntüleri)
 ├── requirements.txt       # Proje bağımlılıkları
 └── README.md
 ```
